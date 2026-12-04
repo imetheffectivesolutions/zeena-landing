@@ -37,6 +37,13 @@ npm run preview
 `dist/` can be hosted on any static host. Production builds include a strict Content-Security-Policy
 (everything is served from the site itself; see `vite.config.ts`).
 
+## Hosting on GitHub Pages
+
+`.github/workflows/deploy.yml` builds the site and publishes it on every push to `main`. One-time setup in the
+repository: Settings → Pages → Build and deployment → Source: **GitHub Actions**. The site is then served at
+`https://<owner>.github.io/<repo>/`; the workflow passes that sub-path to Vite with `--base`. With a custom domain,
+change it to `--base /`.
+
 ## Stack
 
 - Vite + React + TypeScript

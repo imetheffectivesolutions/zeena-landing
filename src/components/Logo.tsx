@@ -1,3 +1,5 @@
+/** Brand images live in public/brand; BASE_URL keeps them working when the site is served from a sub-path. */
+
 /** ZeenA wordmark (navy strokes, violet dot inside the "A"), as used in the desktop app. */
 export function ZeenaWordmark({ className = '', light = false }: { className?: string; light?: boolean }) {
   return (
@@ -28,7 +30,7 @@ export function ZeenaMark({ size = 36 }: { size?: number }) {
       style={{ width: size, height: size }}
     >
       <img
-        src="/brand/zeena-icon-192.png"
+        src={`${import.meta.env.BASE_URL}brand/zeena-icon-192.png`}
         alt=""
         width={size}
         height={size}
@@ -41,5 +43,5 @@ export function ZeenaMark({ size = 36 }: { size?: number }) {
 
 /** KEPRAA Labs company logo (from the KEPRAA logo pack). */
 export function KepraaLogo({ className = '' }: { className?: string }) {
-  return <img src="/brand/kepraa-labs.svg" alt="KEPRAA Labs" className={className} decoding="async" />;
+  return <img src={`${import.meta.env.BASE_URL}brand/kepraa-labs.svg`} alt="KEPRAA Labs" className={className} decoding="async" />;
 }
